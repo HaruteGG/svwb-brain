@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "svwb-brain"
+version = "0.1.0"
+description = "Agent-native Shadowverse: Worlds Beyond intelligence engine (SQLite+FTS5 card DB, multi-source meta sync, hypergeometric deck analyzer, tournament lineup optimizer, CLI, MCP server & FastAPI workbench)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.25.0",
+    "beautifulsoup4>=4.12.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "pydantic>=2.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+]
+
+[project.scripts]
+svwb = "svwb_brain.cli:main"
+svwb-brain-mcp = "svwb_brain.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
